@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191817">
+  <title>赛博戒烟 · 体验原型</title>
+  <style>
+    :root { color-scheme: dark; background: #191817; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+    body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    main { position: relative; width: 100%; height: 100%; height: 100dvh; overflow: hidden; isolation: isolate; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    canvas:focus { outline: none; }
+    canvas:focus-visible { outline: 1px solid #bab1a5; outline-offset: -5px; }
+    .caption {
+      position: absolute; left: 50%; max-width: calc(100% - 36px); margin: 0; translate: -50% -50%;
+      text-align: center; pointer-events: none; user-select: none;
+      color: #b0a699; font-size: 13px; letter-spacing: .13em; line-height: 1.6; white-space: nowrap;
+      opacity: 0; transition: opacity .42s ease;
+    }
+    .caption.visible { opacity: 1; }
+    #summary { color: #a89e90; font-size: 13px; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (prefers-reduced-motion: reduce) { .caption { transition: none; } }
+  </style>
+  <script defer src="render.js?v=ash-flick"></script>
+  <script defer src="scene.js?v=ash-flick"></script>
+</head>
+<body>
+  <main id="scene" aria-label="赛博戒烟体验">
+    <canvas id="surface" tabindex="0" aria-label="交互场景" aria-describedby="keyboard">
+      此体验需要支持 Canvas 的浏览器。
+    </canvas>
+    <p id="hint" class="caption" aria-hidden="true"></p>
+    <p id="summary" class="caption" role="status"></p>
+    <p id="keyboard" class="sr-only">用触摸或鼠标操作，燃烧中双击烟身弹烟灰。使用键盘时，按空格打开烟盒、取烟、点火，燃烧中按住空格吸气，松开呼气，按 F 弹烟灰，按 Escape 进入收尾，再按空格熄灭。</p>
+    <p id="status" class="sr-only" role="status"></p>
+  </main>
+</body>
+</html>
